@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1515">
+  <meta name="description" content="社長の悩みの生ログと、AI副業人材のできることの生ログを照合。求人票より先に、まず任せる仕事を一緒につくる副業採用サービス『AI副業オーディション』のコンセプトLP。">
+  <link rel="icon" href="data:,">
+  <title>AI副業オーディション｜悩みから採る、AI人材。</title>
+  <style>
+    :root{
+      --ink:#0b1515;
+      --ink-2:#263332;
+      --paper:#f7f6f0;
+      --paper-2:#eeeee7;
+      --white:#fff;
+      --muted:#66716f;
+      --line:#d8ddd7;
+      --mint:#25e1b0;
+      --mint-dark:#08785f;
+      --mint-pale:#dff8f0;
+      --lime:#d9ff57;
+      --coral:#ff7a62;
+      --shadow:0 24px 70px rgba(11,21,21,.12);
+      --radius:18px;
+      --radius-sm:12px;
+      --max:1160px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:76px}
+    body{
+      color:var(--ink);
+      background:var(--paper);
+      font-family:"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
+      font-size:15px;
+      line-height:1.85;
+      letter-spacing:.01em;
+      -webkit-font-smoothing:antialiased;
+      overflow-x:hidden;
+    }
+    body.no-scroll{overflow:hidden}
+    button,input,textarea{font:inherit}
+    button,a{-webkit-tap-highlight-color:transparent}
+    a{color:inherit}
+    img{max-width:100%;display:block}
+    h1,h2,h3{line-height:1.36;letter-spacing:-.045em;text-wrap:balance}
+    p{text-wrap:pretty}
+    :focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+    ::selection{background:var(--lime);color:var(--ink)}
+    .container{width:min(calc(100% - 48px),var(--max));margin-inline:auto}
+    .eyebrow{
+      display:flex;align-items:center;gap:10px;
+      font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+      color:var(--mint-dark);margin-bottom:18px;
+    }
+    .eyebrow::before{content:"";width:22px;height:2px;background:currentColor}
+    .eyebrow.light{color:var(--mint)}
+    .section{padding:112px 0}
+    .section-title{font-size:clamp(30px,4.2vw,54px);font-weight:900;margin-bottom:22px}
+    .section-lead{font-size:17px;color:var(--muted);max-width:720px;line-height:2}
+    .accent{color:var(--mint-dark)}
+    .marker{background:linear-gradient(transparent 63%,rgba(217,255,87,.92) 63%);font-weight:800}
+    .chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:7px 13px;background:rgba(255,255,255,.72);font-size:12px;font-weight:800}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--mint-dark)}
+
+    /* Header */
+    .site-header{
+      position:fixed;z-index:100;inset:0 0 auto;
+      background:rgba(247,246,240,.88);backdrop-filter:blur(15px);
+      border-bottom:1px solid rgba(11,21,21,.08);
+    }
+    .header-inner{width:min(calc(100% - 48px),var(--max));height:72px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:900;white-space:nowrap}
+    .brand-mark{position:relative;width:34px;height:34px;border-radius:10px;background:var(--ink);display:grid;place-items:center;color:var(--mint);font-size:17px;font-weight:900}
+    .brand-mark::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;right:-2px;top:-2px;background:var(--lime);border:2px solid var(--paper)}
+    .brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.12em;line-height:1.1}
+    .header-nav{display:flex;align-items:center;gap:26px}
+    .header-nav a{text-decoration:none;font-size:12px;font-weight:800;color:var(--muted)}
+    .header-nav a:hover{color:var(--ink)}
+    .header-cta{border:0!important;background:var(--ink);color:var(--white)!important;border-radius:999px;padding:11px 20px;box-shadow:0 7px 20px rgba(11,21,21,.16)}
+    .menu-button{display:none;border:1px solid var(--line);background:var(--white);width:44px;height:44px;border-radius:12px;cursor:pointer;place-items:center}
+    .menu-lines,.menu-lines::before,.menu-lines::after{display:block;width:18px;height:2px;background:var(--ink);transition:.2s}
+    .menu-lines{position:relative}
+    .menu-lines::before,.menu-lines::after{content:"";position:absolute;left:0}
+    .menu-lines::before{top:-6px}.menu-lines::after{top:6px}
+    .menu-button[aria-expanded="true"] .menu-lines{background:transparent}
+    .menu-button[aria-expanded="true"] .menu-lines::before{transform:translateY(6px) rotate(45deg)}
+    .menu-button[aria-expanded="true"] .menu-lines::after{transform:translateY(-6px) rotate(-45deg)}
+
+    /* Hero */
+    .hero{position:relative;padding:150px 0 96px;min-height:780px;display:flex;align-items:center;overflow:hidden}
+    .hero::before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(37,225,176,.18),rgba(37,225,176,0) 68%);right:-180px;top:-100px;pointer-events:none}
+    .hero::after{content:"RAW / RAW";position:absolute;right:-25px;bottom:0;color:rgba(11,21,21,.035);font-size:132px;font-weight:900;letter-spacing:-.08em;white-space:nowrap;pointer-events:none}
+    .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(420px,.98fr);gap:70px;align-items:center}
+    .hero-label{display:inline-flex;align-items:center;gap:9px;border-radius:999px;background:var(--ink);color:var(--white);padding:8px 16px;margin-bottom:24px;font-size:12px;font-weight:800;letter-spacing:.04em}
+    .hero-label b{color:var(--lime)}
+    .hero h1{font-size:clamp(38px,5.2vw,67px);font-weight:950;margin-bottom:27px}
+    .hero h1 em{font-style:normal;color:var(--mint-dark);position:relative}
+    .hero-copy{max-width:650px;color:var(--muted);font-size:17px;line-height:2;margin-bottom:30px}
+    .hero-copy strong{color:var(--ink)}
+    .hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+    .primary-btn,.secondary-btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      min-height:56px;border-radius:999px;padding:0 28px;font-size:15px;font-weight:900;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;
+    }
+    .primary-btn{background:var(--ink);color:#fff;border:1px solid var(--ink);box-shadow:0 12px 30px rgba(11,21,21,.2)}
+    .primary-btn::after{content:"→";font-size:19px}
+    .primary-btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(11,21,21,.26)}
+    .secondary-btn{background:transparent;border:1px solid var(--line);color:var(--ink)}
+    .secondary-btn:hover{background:var(--white)}
+    .hero-note{margin-top:15px;color:var(--muted);font-size:12px}
+    .definition{margin-top:32px;border-top:1px solid var(--line);padding-top:18px;display:flex;gap:12px;align-items:flex-start;color:var(--muted);font-size:12.5px;max-width:620px}
+    .definition b{color:var(--ink)}
+    .definition-mark{width:22px;height:22px;border-radius:50%;background:var(--mint-pale);color:var(--mint-dark);display:grid;place-items:center;font-weight:900;flex:0 0 auto}
+
+    .match-console{position:relative;background:var(--ink);color:#fff;border-radius:26px;padding:22px;box-shadow:var(--shadow);transform:rotate(1.2deg)}
+    .match-console::before{content:"";position:absolute;inset:-7px 14px 9px -7px;border:1px solid rgba(11,21,21,.18);border-radius:30px;z-index:-1;transform:rotate(-2deg)}
+    .console-top{display:flex;align-items:center;justify-content:space-between;padding:1px 2px 18px;border-bottom:1px solid rgba(255,255,255,.12)}
+    .console-title{font-size:12px;font-weight:900;letter-spacing:.1em}
+    .live{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.66);font-size:10px;font-weight:800;letter-spacing:.12em}
+    .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px rgba(37,225,176,.12);animation:pulse 2.2s infinite}
+    .console-logs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+    .console-card{border-radius:14px;padding:16px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.1);min-height:190px}
+    .console-card.company{background:rgba(37,225,176,.10);border-color:rgba(37,225,176,.28)}
+    .console-tag{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.58);font-size:9px;font-weight:900;letter-spacing:.16em;margin-bottom:12px}
+    .console-tag span{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:rgba(255,255,255,.1);color:var(--mint);font-size:11px;letter-spacing:0}
+    .console-quote{font-size:12.5px;line-height:1.82;color:rgba(255,255,255,.88)}
+    .console-quote strong{color:var(--lime)}
+    .match-line{display:flex;align-items:center;gap:10px;margin:15px 0;color:rgba(255,255,255,.45);font-size:9px;font-weight:900;letter-spacing:.16em}
+    .match-line::before,.match-line::after{content:"";height:1px;background:rgba(255,255,255,.12);flex:1}
+    .match-result{background:var(--mint);color:var(--ink);border-radius:14px;padding:16px 17px;display:grid;grid-template-columns:auto 1fr;gap:13px;align-items:center}
+    .match-score{width:48px;height:48px;border-radius:12px;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-weight:900;font-size:11px;text-align:center;line-height:1.2}
+    .match-result b{font-size:13px;display:block;margin-bottom:2px}.match-result p{font-size:11px;line-height:1.55}
+    @keyframes pulse{50%{box-shadow:0 0 0 9px rgba(37,225,176,0)}}
+
+    /* Statement strip */
+    .statement{background:var(--ink);color:#fff;padding:28px 0}
+    .statement-inner{display:flex;align-items:center;justify-content:center;gap:24px;text-align:center;font-size:14px;font-weight:800;flex-wrap:wrap}
+    .statement-divider{width:1px;height:30px;background:rgba(255,255,255,.16)}
+    .statement strong{color:var(--lime)}
+
+    /* Problem */
+    .problem{background:var(--white)}
+    .problem-head{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:end;margin-bottom:58px}
+    .problem-head .section-lead{margin-bottom:6px}
+    .problem-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+    .problem-card{padding:30px 25px 34px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;min-height:280px}
+    .problem-num{font-size:11px;color:var(--mint-dark);font-weight:900;letter-spacing:.15em;margin-bottom:52px}
+    .problem-card h3{font-size:19px;margin-bottom:14px}.problem-card p{color:var(--muted);font-size:13.5px}
+    .problem-card.featured{background:var(--mint-pale)}
+    .problem-card.featured .problem-num{color:var(--ink)}
+
+    /* Studio */
+    .studio-section{background:var(--paper);position:relative;overflow:hidden}
+    .studio-section::before{content:"";position:absolute;width:400px;height:400px;border:1px solid rgba(8,120,95,.12);border-radius:50%;left:-230px;top:130px}
+    .studio-head{text-align:center;margin-bottom:46px;position:relative}.studio-head .eyebrow{justify-content:center}.studio-head .section-lead{margin-inline:auto}
+    .studio{
+      position:relative;background:var(--white);border:1px solid var(--line);border-radius:26px;
+      box-shadow:0 26px 80px rgba(11,21,21,.09);overflow:hidden;
+    }
+    .studio-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);background:var(--paper-2)}
+    .studio-tab{border:0;background:transparent;padding:20px 24px;cursor:pointer;font-size:14px;font-weight:900;color:var(--muted);position:relative}
+    .studio-tab[aria-selected="true"]{color:var(--ink);background:#fff}
+    .studio-tab[aria-selected="true"]::after{content:"";position:absolute;left:22px;right:22px;bottom:-1px;height:3px;background:var(--mint-dark)}
+    .studio-body{padding:34px}
+    .studio-intro{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;margin-bottom:22px}
+    .studio-intro h3{font-size:22px;margin-bottom:7px}.studio-intro p{font-size:13.5px;color:var(--muted);max-width:700px}
+    .privacy-note{white-space:nowrap;font-size:11px;color:var(--mint-dark);background:var(--mint-pale);padding:7px 11px;border-radius:999px;font-weight:800}
+    .prompt-line{font-weight:900;margin-bottom:10px;font-size:14px}
+    textarea{
+      width:100%;min-height:172px;resize:vertical;border:1px solid var(--line);border-radius:14px;
+      background:#fbfcf9;padding:18px;color:var(--ink);line-height:1.8;transition:border .2s,box-shadow .2s;
+    }
+    textarea:focus{border-color:var(--mint-dark);box-shadow:0 0 0 4px rgba(37,225,176,.14);outline:0;background:#fff}
+    textarea::placeholder{color:#99a19e}
+    .input-meta{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:10px}
+    .sample-button{border:0;background:transparent;color:var(--mint-dark);font-weight:900;font-size:12px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+    .count{font-size:11px;color:var(--muted)}
+    .studio-controls{display:flex;justify-content:center;gap:14px;padding:0 34px 34px}
+    .analyze-button{border:0;background:var(--ink);color:#fff;border-radius:999px;min-height:56px;padding:0 32px;font-weight:900;cursor:pointer;box-shadow:0 12px 28px rgba(11,21,21,.2);transition:.2s}
+    .analyze-button:hover{transform:translateY(-2px)}
+    .analyze-button:disabled{opacity:.42;cursor:not-allowed;transform:none}
+    .clear-button{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;min-height:56px;padding:0 24px;font-weight:800;cursor:pointer}
+    .studio-hint{text-align:center;color:var(--muted);font-size:11px;padding:0 24px 30px;margin-top:-18px}
+    .result-panel{border-top:1px solid var(--line);background:var(--ink);color:#fff;padding:34px;display:none}
+    .result-panel.show{display:block;animation:reveal .4s ease-out}
+    @keyframes reveal{from{opacity:0;transform:translateY(8px)}}
+    .result-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:22px}
+    .result-kicker{font-size:10px;color:var(--mint);font-weight:900;letter-spacing:.16em;margin-bottom:6px}.result-top h3{font-size:24px}
+    .demo-badge{font-size:10px;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.66);padding:6px 10px;border-radius:999px;white-space:nowrap}
+    .result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .result-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);border-radius:14px;padding:18px;min-height:145px}
+    .result-card small{display:block;color:var(--mint);font-weight:900;letter-spacing:.12em;margin-bottom:11px;font-size:9px}.result-card b{display:block;margin-bottom:7px;font-size:14px}.result-card p{font-size:12px;color:rgba(255,255,255,.68);line-height:1.75}
+    .result-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
+    .result-note{font-size:11px;color:rgba(255,255,255,.55);max-width:700px}
+    .copy-button{border:1px solid rgba(255,255,255,.25);background:var(--mint);color:var(--ink);border-radius:999px;padding:11px 18px;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap}
+
+    /* Raw log */
+    .raw-section{background:var(--ink);color:#fff}
+    .raw-head{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:end;margin-bottom:50px}.raw-head .section-lead{color:rgba(255,255,255,.62)}
+    .raw-compare{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .raw-card{border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:30px;background:rgba(255,255,255,.04)}
+    .raw-card.live-log{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+    .raw-tag{font-size:10px;font-weight:900;letter-spacing:.16em;color:rgba(255,255,255,.47);margin-bottom:18px}.live-log .raw-tag{color:var(--mint-dark)}
+    .raw-card h3{font-size:20px;margin-bottom:16px}.raw-quote{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:16px;line-height:2.05;padding-left:18px;border-left:3px solid rgba(255,255,255,.18)}
+    .live-log .raw-quote{border-color:var(--mint-dark)}
+    .raw-verdict{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:rgba(255,255,255,.6)}.live-log .raw-verdict{color:var(--ink);border-color:rgba(11,21,21,.13)}
+    .raw-verdict b{color:inherit}
+
+    /* Axes */
+    .axes{background:var(--white)}
+    .axes-layout{display:grid;grid-template-columns:340px 1fr;gap:80px;align-items:start}
+    .axes-sticky{position:sticky;top:110px}.axes-sticky .section-title{font-size:44px}
+    .axis-list{border-top:1px solid var(--line)}
+    .axis-item{display:grid;grid-template-columns:70px 190px 1fr;gap:20px;align-items:start;padding:26px 0;border-bottom:1px solid var(--line)}
+    .axis-num{font-size:11px;font-weight:900;letter-spacing:.14em;color:var(--mint-dark)}.axis-item h3{font-size:18px}.axis-item p{font-size:13.5px;color:var(--muted)}
+
+    /* Flow */
+    .flow-section{background:var(--paper)}
+    .flow-head{text-align:center;margin-bottom:54px}.flow-head .eyebrow{justify-content:center}.flow-head .section-lead{margin-inline:auto}
+    .flow-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:step}
+    .flow-step{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;min-height:240px;counter-increment:step}
+    .flow-step::before{content:"0" counter(step);display:block;color:var(--mint-dark);font-size:11px;font-weight:900;letter-spacing:.16em;margin-bottom:42px}
+    .flow-step:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:50%;z-index:2;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:11px}
+    .flow-step h3{font-size:17px;margin-bottom:12px}.flow-step p{font-size:12.5px;color:var(--muted)}
+    .flow-step.highlight{background:var(--mint);border-color:var(--mint)}
+    .flow-step.highlight p{color:var(--ink)}
+
+    /* Scope */
+    .scope{background:var(--mint-pale)}
+    .scope-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+    .scope-card{background:#fff;border:1px solid rgba(8,120,95,.15);border-radius:24px;padding:28px;box-shadow:0 24px 60px rgba(8,120,95,.1)}
+    .scope-card-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+    .scope-card-head b{font-size:16px}.scope-card-head span{font-size:10px;color:var(--mint-dark);font-weight:900;background:var(--mint-pale);border-radius:999px;padding:6px 10px}
+    .scope-row{display:grid;grid-template-columns:100px 1fr;gap:16px;padding:17px 0;border-bottom:1px solid var(--line)}.scope-row:last-child{border-bottom:0;padding-bottom:0}.scope-row dt{font-size:11px;color:var(--muted);font-weight:900}.scope-row dd{font-size:13.5px;font-weight:700}
+    .scope-copy .section-title{font-size:clamp(30px,4vw,50px)}.scope-copy .section-lead{margin-bottom:24px}.scope-points{list-style:none;display:grid;gap:13px}.scope-points li{display:flex;align-items:flex-start;gap:11px;font-size:13.5px;font-weight:700}.scope-points li::before{content:"✓";width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--mint);display:grid;place-items:center;font-size:11px;flex:0 0 auto}
+
+    /* FAQ */
+    .faq{background:#fff}
+    .faq-layout{display:grid;grid-template-columns:340px 1fr;gap:80px}
+    .faq-side{position:sticky;top:110px;align-self:start}.faq-side .section-title{font-size:44px}
+    .faq-item{border-bottom:1px solid var(--line)}
+    .faq-item summary{list-style:none;cursor:pointer;padding:23px 48px 23px 0;font-weight:900;font-size:16px;position:relative;line-height:1.6}
+    .faq-item summary::-webkit-details-marker{display:none}
+    .faq-item summary::after{content:"+";position:absolute;right:8px;top:20px;width:27px;height:27px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--mint-dark);transition:.2s}
+    .faq-item[open] summary::after{content:"−";background:var(--ink);color:var(--mint);border-color:var(--ink)}
+    .faq-answer{padding:0 48px 24px 0;color:var(--muted);font-size:14px}
+
+    /* Final */
+    .final{position:relative;background:var(--ink);color:#fff;text-align:center;padding:112px 0;overflow:hidden}
+    .final::before,.final::after{content:"";position:absolute;border:1px solid rgba(37,225,176,.18);border-radius:50%}.final::before{width:520px;height:520px;left:-300px;top:-220px}.final::after{width:430px;height:430px;right:-230px;bottom:-260px}
+    .final .eyebrow{justify-content:center}.final h2{font-size:clamp(34px,5.6vw,66px);font-weight:950;margin-bottom:22px}.final h2 span{color:var(--mint)}.final p{color:rgba(255,255,255,.67);font-size:16px;max-width:680px;margin:0 auto 34px}.final .primary-btn{background:var(--mint);color:var(--ink);border-color:var(--mint);box-shadow:0 14px 36px rgba(37,225,176,.2)}.final-note{margin-top:15px!important;font-size:11px!important}
+
+    footer{background:#050b0b;color:rgba(255,255,255,.48);padding:27px 0;font-size:11px}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer-brand{color:#fff;font-weight:900}.footer-note{text-align:right;max-width:660px}
+
+    .toast{position:fixed;z-index:200;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:12px 18px;font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;box-shadow:var(--shadow)}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+
+    @media(max-width:1000px){
+      .hero-grid{grid-template-columns:1fr;gap:58px}.match-console{max-width:650px;margin:auto;transform:none}.hero{padding-top:130px}
+      .problem-head,.raw-head,.scope-grid{grid-template-columns:1fr;gap:32px}.problem-grid{grid-template-columns:1fr 1fr}
+      .axes-layout,.faq-layout{grid-template-columns:1fr;gap:45px}.axes-sticky,.faq-side{position:static}.axes-sticky .section-title,.faq-side .section-title{font-size:clamp(30px,4.2vw,54px)}
+      .flow-grid{grid-template-columns:1fr 1fr}.flow-step:last-child{grid-column:1/-1}.flow-step:not(:last-child)::after{display:none}
+    }
+    @media(max-width:760px){
+      .container,.header-inner{width:min(calc(100% - 32px),var(--max))}.section{padding:82px 0}
+      .header-inner{height:64px}.brand{font-size:13px}.header-nav{position:fixed;left:0;right:0;top:64px;background:var(--paper);padding:18px 16px 24px;border-bottom:1px solid var(--line);display:none;flex-direction:column;align-items:stretch;gap:4px}.header-nav.open{display:flex}.header-nav a{padding:13px 16px;font-size:14px}.header-cta{text-align:center;margin-top:8px}.menu-button{display:grid}
+      .hero{padding:112px 0 74px;min-height:0}.hero::after{font-size:76px}.hero h1{font-size:clamp(36px,11vw,52px)}.hero-copy{font-size:15px}.hero-actions{align-items:stretch;flex-direction:column}.primary-btn,.secondary-btn{width:100%}.definition{margin-top:25px}
+      .console-logs{grid-template-columns:1fr}.console-card{min-height:0}.match-console{padding:16px;border-radius:20px}.match-console::before{display:none}
+      .statement-inner{gap:12px;flex-direction:column}.statement-divider{height:1px;width:44px}
+      .problem-grid{grid-template-columns:1fr}.problem-card{min-height:0}.problem-num{margin-bottom:25px}
+      .studio-body{padding:24px 18px}.studio-intro{flex-direction:column}.privacy-note{white-space:normal}.studio-controls{padding:0 18px 32px;flex-direction:column}.analyze-button,.clear-button{width:100%}.studio-hint{margin-top:-14px}.result-panel{padding:26px 18px}.result-top,.result-footer{flex-direction:column;align-items:flex-start}.result-grid{grid-template-columns:1fr}.copy-button{width:100%;padding:13px}.studio-tab{padding:16px 10px;font-size:12px}
+      .raw-compare{grid-template-columns:1fr}.raw-card{padding:24px}.raw-quote{font-size:15px}
+      .axis-item{grid-template-columns:52px 1fr}.axis-item p{grid-column:2}.flow-grid{grid-template-columns:1fr}.flow-step:last-child{grid-column:auto}.flow-step{min-height:0}.flow-step::before{margin-bottom:25px}
+      .scope-card{padding:20px}.scope-row{grid-template-columns:82px 1fr}.faq-item summary{font-size:15px;padding-right:42px}
+      .final{padding:82px 0}.footer-inner{flex-direction:column;align-items:flex-start}.footer-note{text-align:left}
+    }
+    @media(max-width:390px){.container,.header-inner{width:min(calc(100% - 24px),var(--max))}.brand small{display:none}.hero-label{font-size:10px}.axis-item{grid-template-columns:42px 1fr;gap:13px}.scope-row{grid-template-columns:1fr;gap:5px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="AI副業オーディション トップへ">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>AI副業オーディション<small>RAW-LOG MATCHING</small></span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く"><span class="menu-lines"></span></button>
+      <nav class="header-nav" id="site-nav" aria-label="メインナビゲーション">
+        <a href="#problem">採用の課題</a>
+        <a href="#studio">生ログ体験</a>
+        <a href="#axes">照合軸</a>
+        <a href="#flow">進め方</a>
+        <a href="#faq">FAQ</a>
+        <a class="header-cta" href="#studio">悩みを入れてみる</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-label"><b>SERVICE CONCEPT</b> 会社の悩みから、副業採用を考える</div>
+          <h1>AI人材は、<br><em>悩み</em>から採る。</h1>
+          <p class="hero-copy">社長が、いま困っていることを<strong>生ログ</strong>で入れる。AIを使って仕事を変えてきた人が、できることを<strong>生ログ</strong>で入れる。肩書きではなく、<span class="marker">「解いてほしい問題」と「解いてきた問題」</span>を照合する、副業採用の新しいかたちです。</p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="#studio">悩みを生ログで入れてみる</a>
+            <a class="secondary-btn" href="#talent-log">人材側の使い方を見る</a>
+          </div>
+          <p class="hero-note">ページ内の体験版です。入力内容は送信・保存されません。</p>
+          <div class="definition">
+            <span class="definition-mark" aria-hidden="true">i</span>
+            <p><b>ここでいう「AI副業人材」</b><br>AIツールを知っているだけでなく、現場の業務を分解し、試作・実装・定着まで手を動かせる個人を指します。</p>
+          </div>
+        </div>
+
+        <div class="match-console" aria-label="生ログ照合のイメージ">
+          <div class="console-top">
+            <div class="console-title">RAW-LOG MATCH</div>
+            <div class="live">MATCHING VIEW</div>
+          </div>
+          <div class="console-logs">
+            <article class="console-card company">
+              <div class="console-tag"><span>社</span> COMPANY RAW LOG</div>
+              <p class="console-quote">「商談後の提案書が遅いんです。議事録はあるけど、担当ごとに内容も粒度も違う。<strong>社長の私が毎回直しています</strong>」</p>
+            </article>
+            <article class="console-card">
+              <div class="console-tag"><span>人</span> TALENT RAW LOG</div>
+              <p class="console-quote">「商談メモから提案書の初稿を出す仕組みをつくりました。最初は<strong>1チーム・1商材に絞る</strong>と、現場に合わせやすいです」</p>
+            </article>
+          </div>
+          <div class="match-line">PROBLEM × PROOF</div>
+          <div class="match-result">
+            <div class="match-score">FIT<br>VIEW</div>
+            <div><b>まず任せる仕事が見えてくる</b><p>商談ログ → 提案書初稿の試作。対象商材・レビュー担当・扱えるデータを先に合意。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="statement">
+      <div class="container statement-inner">
+        <span>求人票を書く前に、<strong>悩みを話す</strong></span>
+        <span class="statement-divider" aria-hidden="true"></span>
+        <span>スキルを並べる前に、<strong>解いた仕事を話す</strong></span>
+        <span class="statement-divider" aria-hidden="true"></span>
+        <span>いきなり採る前に、<strong>小さく一緒に試す</strong></span>
+      </div>
+    </div>
+
+    <section class="section problem" id="problem">
+      <div class="container">
+        <div class="problem-head">
+          <div>
+            <div class="eyebrow">WHY NOW</div>
+            <h2 class="section-title">「AI人材がほしい」では、<br>誰も採れない。</h2>
+          </div>
+          <p class="section-lead">会社がほしいのは、AIに詳しい人ではありません。見積もりを早くしたい。問い合わせ対応を軽くしたい。営業の属人化を減らしたい。<strong>本当の採用要件は、社長の悩みの中にあります。</strong></p>
+        </div>
+        <div class="problem-grid">
+          <article class="problem-card">
+            <div class="problem-num">PROBLEM 01</div>
+            <h3>何を任せればいいか、言葉になっていない</h3>
+            <p>「AIで何かしたい」は求人要件になりません。悩みはあるのに、職種名や業務委託の仕様へ変換できない。</p>
+          </article>
+          <article class="problem-card">
+            <div class="problem-num">PROBLEM 02</div>
+            <h3>ツール名だけでは、実務の強さがわからない</h3>
+            <p>ChatGPT、GAS、Python。使えるツールが同じでも、現場を理解し、成果物まで出せるかは別の話です。</p>
+          </article>
+          <article class="problem-card">
+            <div class="problem-num">PROBLEM 03</div>
+            <h3>期待値のズレが、仕事を始めてから出る</h3>
+            <p>使えるデータ、社内の協力、できないこと。都合の悪い条件ほど、開始前に共有されていません。</p>
+          </article>
+          <article class="problem-card featured">
+            <div class="problem-num">THE SHIFT</div>
+            <h3>だから、履歴書ではなく「生ログ」から始める</h3>
+            <p>整った募集要項とスキルシートの前に、困り方と解き方を話す。任せる仕事を、採用前につくります。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section studio-section" id="studio">
+      <div class="container">
+        <div class="studio-head">
+          <div class="eyebrow">TRY RAW LOG</div>
+          <h2 class="section-title">まず、整えずに話してみる。</h2>
+          <p class="section-lead">社長の悩みと、人材のできること。そのままの言葉を両方入れると、最初に切り出す仕事のイメージを表示します。</p>
+        </div>
+        <div class="studio">
+          <div class="studio-tabs" role="tablist" aria-label="入力する側を選択">
+            <button class="studio-tab" id="company-tab" role="tab" aria-selected="true" aria-controls="company-panel" type="button">企業｜悩みの生ログ</button>
+            <button class="studio-tab" id="talent-tab" role="tab" aria-selected="false" aria-controls="talent-panel" type="button">AI副業人材｜できることの生ログ</button>
+          </div>
+          <div class="studio-body">
+            <div class="studio-intro">
+              <div>
+                <h3 id="studio-title">社長の「うまく言えない」を、そのまま。</h3>
+                <p id="studio-description">業務名に直さなくて大丈夫です。誰が、いつ、どこで詰まっているか。いま起きていることを話すように入力してください。</p>
+              </div>
+              <span class="privacy-note">このページ内だけで処理・保存なし</span>
+            </div>
+
+            <div id="company-panel" role="tabpanel" aria-labelledby="company-tab">
+              <label class="prompt-line" for="company-input">いま、社長が自分で抱えている面倒な仕事は何ですか？</label>
+              <textarea id="company-input" maxlength="900" placeholder="例：うちは営業が5人いるんですけど、商談のあとに出す提案書が毎回遅くて…。議事録はあるのに、結局私が夜に直しています。"></textarea>
+              <div class="input-meta"><button class="sample-button" type="button" data-sample="company">サンプルの生ログを入れる</button><span class="count" id="company-count">0 / 900</span></div>
+            </div>
+
+            <div id="talent-panel" role="tabpanel" aria-labelledby="talent-tab" hidden>
+              <label class="prompt-line" for="talent-input">AIを使って、どんな仕事をどう変えたことがありますか？</label>
+              <textarea id="talent-input" maxlength="900" placeholder="例：営業チーム向けに、商談メモから提案書の初稿をつくる流れを試作しました。最初は対象商材を一つに絞り、営業責任者に毎週レビューしてもらいました。"></textarea>
+              <div class="input-meta"><button class="sample-button" type="button" data-sample="talent">サンプルの生ログを入れる</button><span class="count" id="talent-count">0 / 900</span></div>
+            </div>
+          </div>
+          <div class="studio-controls">
+            <button class="analyze-button" id="analyze-button" type="button" disabled>2つの生ログを照合する</button>
+            <button class="clear-button" id="clear-button" type="button">入力をクリア</button>
+          </div>
+          <p class="studio-hint" id="studio-hint">照合するには、企業側・人材側の両方を入力してください。</p>
+          <div class="result-panel" id="result-panel" aria-live="polite">
+            <div class="result-top">
+              <div><div class="result-kicker">STARTER SCOPE</div><h3>最初に切り出す仕事の参考案</h3></div>
+              <span class="demo-badge">体験版の参考表示</span>
+            </div>
+            <div class="result-grid">
+              <article class="result-card"><small>01 / PROBLEM</small><b id="result-problem">困りごとの核</b><p id="result-problem-text"></p></article>
+              <article class="result-card"><small>02 / FIRST OUTPUT</small><b id="result-output">最初の成果物</b><p id="result-output-text"></p></article>
+              <article class="result-card"><small>03 / CHECK FIRST</small><b>開始前に確認すること</b><p id="result-check-text"></p></article>
+            </div>
+            <div class="result-footer">
+              <p class="result-note">実際の採用では、権限・機密情報・報酬・契約・検収条件を当事者間で合意する必要があります。この表示は採用判断や適性評価を行うものではありません。</p>
+              <button class="copy-button" id="copy-button" type="button">参考案をコピー</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section raw-section" id="talent-log">
+      <div class="container">
+        <div class="raw-head">
+          <div><div class="eyebrow light">WHY RAW LOG</div><h2 class="section-title">上手な自己紹介より、<br>途中の話が役に立つ。</h2></div>
+          <p class="section-lead">AI副業人材にも、スキル一覧だけは求めません。何を変えたか。どこで失敗したか。何がないと進められないか。<strong style="color:#fff">その人の仕事の進め方は、整える前の話に出ます。</strong></p>
+        </div>
+        <div class="raw-compare">
+          <article class="raw-card">
+            <div class="raw-tag">AFTER EDITING / スキルシート</div>
+            <h3>整っている。でも、任せ方がわからない。</h3>
+            <p class="raw-quote">「生成AIを活用した業務効率化が得意です。ChatGPT、各種自動化ツール、データ分析に対応できます。」</p>
+            <p class="raw-verdict"><b>見えないこと：</b>どんな現場で、どこまで手を動かし、何を成果物にしたのか。</p>
+          </article>
+          <article class="raw-card live-log">
+            <div class="raw-tag">BEFORE EDITING / 生ログ</div>
+            <h3>雑だから、仕事の輪郭が見える。</h3>
+            <p class="raw-quote">「最初、全部自動化しようとして失敗しました。営業が使ってくれなくて。なので商談メモから提案書の見出しだけ出す形に戻して、毎週一つずつ直しました。」</p>
+            <p class="raw-verdict"><b>見えること：</b>失敗の扱い方、現場とのつなぎ方、最初に小さく切る判断。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section axes" id="axes">
+      <div class="container axes-layout">
+        <div class="axes-sticky">
+          <div class="eyebrow">MATCHING AXES</div>
+          <h2 class="section-title">「AIが使える」より、<br>意味のある7つの軸。</h2>
+          <p class="section-lead">得意なツールの一致ではなく、仕事として成立する条件を照合します。</p>
+        </div>
+        <div class="axis-list">
+          <article class="axis-item"><div class="axis-num">01</div><h3>悩みの種類</h3><p>売上をつくる、工数を減らす、品質をそろえる、判断を早くする。まず目的の違いを見ます。</p></article>
+          <article class="axis-item"><div class="axis-num">02</div><h3>業務の入口と出口</h3><p>何を受け取り、何を成果物として返すのか。曖昧な「AI活用」を、仕事の流れに置き換えます。</p></article>
+          <article class="axis-item"><div class="axis-num">03</div><h3>実装の深さ</h3><p>相談、試作、運用設計、システム連携、定着支援。必要な深さと、その人が担える範囲を合わせます。</p></article>
+          <article class="axis-item"><div class="axis-num">04</div><h3>現場との進め方</h3><p>社長と直接進めるのか、担当者を巻き込むのか。レビュー頻度や意思決定の速さも相性です。</p></article>
+          <article class="axis-item"><div class="axis-num">05</div><h3>データと権限</h3><p>顧客情報、社内文書、外部サービス。扱う情報とアクセス範囲が、その人の進め方に合うかを見ます。</p></article>
+          <article class="axis-item"><div class="axis-num">06</div><h3>検証のものさし</h3><p>速さ、削減時間、精度、利用率。何を見て「良くなった」と判断するかを先にそろえます。</p></article>
+          <article class="axis-item"><div class="axis-num">07</div><h3>できないこと</h3><p>業務知識が必要、承認者が必要、完全自動化はしない。NG境界まで合う人を候補にします。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section flow-section" id="flow">
+      <div class="container">
+        <div class="flow-head">
+          <div class="eyebrow">HOW IT WORKS</div>
+          <h2 class="section-title">採る前に、任せる仕事をつくる。</h2>
+          <p class="section-lead">生ログから、最初の小さな仕事へ。人を選ぶだけでなく、一緒に働ける条件を先にそろえる設計です。</p>
+        </div>
+        <div class="flow-grid">
+          <article class="flow-step"><h3>社長が悩みを話す</h3><p>整った依頼文は不要。誰が、どこで、何に困っているかをそのまま入力します。</p></article>
+          <article class="flow-step"><h3>人材が実例を話す</h3><p>スキル名ではなく、変えた仕事、失敗、成果物、必要だった協力を入力します。</p></article>
+          <article class="flow-step highlight"><h3>AIが仕事の形にする</h3><p>両方の生ログから、任せる範囲、最初の成果物、確認事項を整理します。</p></article>
+          <article class="flow-step"><h3>双方がログを読む</h3><p>会社は解き方を、人材は現場の実情を読む。会う前に期待値のズレを見つけます。</p></article>
+          <article class="flow-step"><h3>小さな仕事から試す</h3><p>権限・報酬・契約・検収条件を合意し、限定した範囲から協働を始めます。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section scope">
+      <div class="container scope-grid">
+        <div class="scope-card" aria-label="最初の仕事カードの例">
+          <div class="scope-card-head"><b>最初の仕事カード</b><span>SAMPLE</span></div>
+          <dl>
+            <div class="scope-row"><dt>困りごと</dt><dd>商談後の提案書作成が社長に集中している</dd></div>
+            <div class="scope-row"><dt>最初の範囲</dt><dd>1商材・過去10件の商談ログに限定</dd></div>
+            <div class="scope-row"><dt>成果物</dt><dd>提案書の見出しと初稿をつくる試作</dd></div>
+            <div class="scope-row"><dt>確認者</dt><dd>営業責任者が週1回レビュー</dd></div>
+            <div class="scope-row"><dt>扱う情報</dt><dd>匿名化した商談メモのみ</dd></div>
+            <div class="scope-row"><dt>次の判断</dt><dd>試作を見て、継続範囲を決める</dd></div>
+          </dl>
+        </div>
+        <div class="scope-copy">
+          <div class="eyebrow">START SMALL</div>
+          <h2 class="section-title">副業だから、<br>小さく始められる。<br>小さいから、見極められる。</h2>
+          <p class="section-lead">大きなDX計画や、いきなりの正社員採用にしない。まず一つの現場、一つの成果物に絞ることで、実務の相性を具体的に見られます。</p>
+          <ul class="scope-points">
+            <li>何を任せ、何を任せないかが明確になる</li>
+            <li>成果物を見ながら、次の範囲を判断できる</li>
+            <li>社内に必要な協力やデータも先にわかる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-side">
+          <div class="eyebrow">FAQ</div>
+          <h2 class="section-title">よくある疑問を、<br>先に。</h2>
+          <p class="section-lead">サービス構想と、このページ内の体験版について回答します。</p>
+        </div>
+        <div>
+          <details class="faq-item" open><summary>普通の副業マッチングと、何が違うのですか？</summary><div class="faq-answer">職種名やスキル一覧から人を探す前に、企業の「困り方」と人材の「解き方」を生ログで照合する点です。候補者を並べるだけでなく、最初に任せる仕事の範囲まで整理することを中心に置いています。</div></details>
+          <details class="faq-item"><summary>AIに詳しくない社長でも入力できますか？</summary><div class="faq-answer">AI用語は必要ありません。「誰が」「いつ」「何に時間がかかるか」「自分が何を肩代わりしているか」を、話すように入力する設計です。業務名に整理するのは、そのあとです。</div></details>
+          <details class="faq-item"><summary>人材側は、何を書けばよいですか？</summary><div class="faq-answer">使えるツールよりも、過去に変えた仕事を具体的に入力します。最初に失敗したこと、対象をどう絞ったか、誰にレビューしてもらったか、どんな成果物を出したかまであると、守備範囲が伝わります。</div></details>
+          <details class="faq-item"><summary>生ログに機密情報を書いてもよいですか？</summary><div class="faq-answer">この体験版でも、顧客名・個人名・社外秘情報は入力しないでください。実サービス化する際は、入力範囲、保存、閲覧権限、削除、学習利用の有無などを明示した情報管理設計が必要です。</div></details>
+          <details class="faq-item"><summary>AIが採用を自動で決めるのですか？</summary><div class="faq-answer">いいえ。AIは生ログの整理と照合の補助に使い、採用・契約の判断は企業と人材が行う設計です。この体験版の表示も、適性評価や採用判断ではありません。</div></details>
+          <details class="faq-item"><summary>料金や契約期間は決まっていますか？</summary><div class="faq-answer">このコンセプトLPでは、未確定の料金・契約条件を掲載していません。実際に提供する際は、副業人材への報酬、紹介・利用料、契約主体、検収、知的財産、秘密保持などの条件を明示する必要があります。</div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="container">
+        <div class="eyebrow light">START WITH THE REAL PROBLEM</div>
+        <h2>求人票より先に、<br><span>社長の悩み</span>を置こう。</h2>
+        <p>AI人材をどう採るか、ではなく。いま会社で詰まっている仕事を、誰と、どこから変えるか。生ログから考え始められます。</p>
+        <a class="primary-btn" href="#studio">悩みを生ログで入れてみる</a>
+        <p class="final-note">入力はこのページ内だけで処理され、外部へ送信・保存されません。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">AI副業オーディション</div>
+      <div class="footer-note">サービスコンセプト体験版｜本ページは募集・紹介・契約の申込みを受け付けるものではありません。</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">コピーしました</div>
+
+  <script>
+    (function(){
+      const menuButton = document.querySelector('.menu-button');
+      const nav = document.getElementById('site-nav');
+      const navLinks = nav.querySelectorAll('a');
+      menuButton.addEventListener('click', function(){
+        const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+        menuButton.setAttribute('aria-expanded', String(!isOpen));
+        menuButton.setAttribute('aria-label', isOpen ? 'メニューを開く' : 'メニューを閉じる');
+        nav.classList.toggle('open', !isOpen);
+        document.body.classList.toggle('no-scroll', !isOpen);
+      });
+      navLinks.forEach(function(link){
+        link.addEventListener('click', function(){
+          menuButton.setAttribute('aria-expanded','false');
+          menuButton.setAttribute('aria-label','メニューを開く');
+          nav.classList.remove('open');
+          document.body.classList.remove('no-scroll');
+        });
+      });
+
+      const tabs = Array.from(document.querySelectorAll('.studio-tab'));
+      const companyPanel = document.getElementById('company-panel');
+      const talentPanel = document.getElementById('talent-panel');
+      const companyInput = document.getElementById('company-input');
+      const talentInput = document.getElementById('talent-input');
+      const companyCount = document.getElementById('company-count');
+      const talentCount = document.getElementById('talent-count');
+      const studioTitle = document.getElementById('studio-title');
+      const studioDescription = document.getElementById('studio-description');
+      const analyzeButton = document.getElementById('analyze-button');
+      const studioHint = document.getElementById('studio-hint');
+      const clearButton = document.getElementById('clear-button');
+      const resultPanel = document.getElementById('result-panel');
+      const copyButton = document.getElementById('copy-button');
+      const toast = document.getElementById('toast');
+
+      const companySample = 'うちは営業が5人いるんですけど、商談のあとに出す提案書が毎回遅いんです。議事録は一応あるけど、担当ごとに書き方も粒度もバラバラで、結局、社長の私が夜に全部直しています。いきなり全部自動化したいわけじゃなくて、まず提案書の初稿まで誰かにつくってほしいです。';
+      const talentSample = '営業チーム向けに、商談メモから提案書の初稿をつくる流れを試作したことがあります。最初は全部自動化しようとして営業が使ってくれなかったので、対象商材を一つに絞って、見出しだけ出すところから始めました。営業責任者に毎週レビューしてもらえる環境なら進めやすいです。顧客データを外部AIに送れない場合は匿名化が必要です。';
+
+      function switchTab(index, focusTab){
+        tabs.forEach(function(tab, i){
+          const selected = i === index;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+        });
+        companyPanel.hidden = index !== 0;
+        talentPanel.hidden = index !== 1;
+        if(index === 0){
+          studioTitle.textContent = '社長の「うまく言えない」を、そのまま。';
+          studioDescription.textContent = '業務名に直さなくて大丈夫です。誰が、いつ、どこで詰まっているか。いま起きていることを話すように入力してください。';
+        }else{
+          studioTitle.textContent = '「できます」ではなく、「こう変えた」を。';
+          studioDescription.textContent = '使ったAI、失敗したこと、最初に絞った範囲、現場から必要だった協力。仕事の途中を話すように入力してください。';
+        }
+        if(focusTab) tabs[index].focus();
+      }
+      tabs.forEach(function(tab, index){
+        tab.addEventListener('click', function(){switchTab(index, false)});
+        tab.addEventListener('keydown', function(event){
+          if(event.key === 'ArrowRight' || event.key === 'ArrowLeft'){
+            event.preventDefault();
+            const next = event.key === 'ArrowRight' ? (index + 1) % tabs.length : (index - 1 + tabs.length) % tabs.length;
+            switchTab(next, true);
+          }
+        });
+      });
+
+      function updateState(){
+        companyCount.textContent = companyInput.value.length + ' / 900';
+        talentCount.textContent = talentInput.value.length + ' / 900';
+        const hasCompany = companyInput.value.trim().length >= 18;
+        const hasTalent = talentInput.value.trim().length >= 18;
+        analyzeButton.disabled = !hasCompany && !hasTalent;
+        if(hasCompany && hasTalent){
+          analyzeButton.textContent = '2つの生ログを照合する';
+          studioHint.textContent = '準備ができました。2つのログから、最初の仕事の参考案を表示します。';
+        }else if(hasCompany){
+          analyzeButton.textContent = '次へ：人材側の生ログを入れる';
+          studioHint.textContent = '企業側を入力済みです。次に、人材側のできることを入力してください。';
+        }else if(hasTalent){
+          analyzeButton.textContent = '次へ：企業側の生ログを入れる';
+          studioHint.textContent = '人材側を入力済みです。次に、企業側の悩みを入力してください。';
+        }else{
+          analyzeButton.textContent = 'まず、どちらかの生ログを入力';
+          studioHint.textContent = '照合するには、企業側・人材側の両方を入力してください。';
+        }
+        if(resultPanel.classList.contains('show')) resultPanel.classList.remove('show');
+      }
+      companyInput.addEventListener('input', updateState);
+      talentInput.addEventListener('input', updateState);
+
+      document.querySelectorAll('.sample-button').forEach(function(button){
+        button.addEventListener('click', function(){
+          if(button.dataset.sample === 'company'){
+            companyInput.value = companySample;
+            switchTab(1, true);
+            talentInput.focus();
+          }else{
+            talentInput.value = talentSample;
+            switchTab(0, true);
+          }
+          updateState();
+        });
+      });
+
+      const patterns = [
+        {keys:['営業','商談','提案','見積'], problem:'営業後工程の属人化', output:'提案・見積もり初稿の試作', detail:'対象を1商材に絞り、商談ログから初稿をつくる流れを試します。', check:'利用できる商談データ、顧客情報の匿名化、レビュー担当と修正基準'},
+        {keys:['問い合わせ','電話','メール','返信','顧客対応'], problem:'問い合わせ対応の滞留', output:'回答案と振り分けルールの試作', detail:'頻出する問い合わせを一部選び、回答案と人へ渡す条件を整理します。', check:'対応履歴、回答を承認する人、AIに任せない問い合わせの境界'},
+        {keys:['採用','応募','面接','求人','人事'], problem:'採用業務の整理不足', output:'候補者対応フローの試作', detail:'一つの職種に絞り、情報整理や初期対応で補助できる部分を試します。', check:'個人情報の扱い、判断を人が行う工程、候補者への説明'},
+        {keys:['経理','請求','領収書','入金','会計'], problem:'定型バックオフィス業務の負荷', output:'処理手順とチェック表の試作', detail:'例外の少ない一工程を選び、入力・確認・出力の流れを整理します。', check:'原本へのアクセス、承認者、会計判断を人に戻す条件'},
+        {keys:['資料','報告','議事録','会議','文書'], problem:'社内文書作成の属人化', output:'文書初稿テンプレートの試作', detail:'過去文書をもとに、初稿作成と人のレビューをつなぐ流れを試します。', check:'参照できる文書、社外秘の範囲、完成と判断するレビュー基準'}
+      ];
+      function pickPattern(text){
+        let best = patterns[patterns.length - 1];
+        let bestScore = 0;
+        patterns.forEach(function(pattern){
+          const score = pattern.keys.reduce(function(sum,key){return sum + (text.includes(key) ? 1 : 0)},0);
+          if(score > bestScore){best = pattern;bestScore = score}
+        });
+        if(bestScore === 0){
+          return {problem:'未整理な業務課題の切り出し',output:'一工程だけの小さな試作',detail:'現状の流れを聞き、入口と出口が明確な一工程に絞って試します。',check:'使えるデータ、社内の確認者、任せない判断、成果物の基準'};
+        }
+        return best;
+      }
+      analyzeButton.addEventListener('click', function(){
+        const hasCompany = companyInput.value.trim().length >= 18;
+        const hasTalent = talentInput.value.trim().length >= 18;
+        if(hasCompany && !hasTalent){switchTab(1,true);talentInput.focus();return}
+        if(hasTalent && !hasCompany){switchTab(0,true);companyInput.focus();return}
+        const match = pickPattern(companyInput.value + ' ' + talentInput.value);
+        document.getElementById('result-problem').textContent = match.problem;
+        document.getElementById('result-problem-text').textContent = '企業の生ログから、まず解くべき詰まりをこの領域として整理しました。';
+        document.getElementById('result-output').textContent = match.output;
+        document.getElementById('result-output-text').textContent = match.detail;
+        document.getElementById('result-check-text').textContent = match.check + '。';
+        resultPanel.classList.add('show');
+        window.setTimeout(function(){resultPanel.scrollIntoView({behavior:'smooth',block:'nearest'})},80);
+      });
+      clearButton.addEventListener('click', function(){
+        companyInput.value='';talentInput.value='';resultPanel.classList.remove('show');switchTab(0,false);updateState();companyInput.focus();
+      });
+      function showToast(message){
+        toast.textContent=message;toast.classList.add('show');window.setTimeout(function(){toast.classList.remove('show')},1800);
+      }
+      copyButton.addEventListener('click', async function(){
+        const copyText = '【最初に切り出す仕事の参考案】\n困りごと：' + document.getElementById('result-problem').textContent + '\n最初の成果物：' + document.getElementById('result-output').textContent + '\n進め方：' + document.getElementById('result-output-text').textContent + '\n開始前の確認：' + document.getElementById('result-check-text').textContent;
+        try{
+          await navigator.clipboard.writeText(copyText);showToast('参考案をコピーしました');
+        }catch(error){
+          const helper=document.createElement('textarea');helper.value=copyText;helper.setAttribute('readonly','');helper.style.position='fixed';helper.style.opacity='0';document.body.appendChild(helper);helper.select();
+          const copied=document.execCommand('copy');document.body.removeChild(helper);showToast(copied?'参考案をコピーしました':'コピーできませんでした');
+        }
+      });
+      updateState();
+    })();
+  </script>
+</body>
+</html>
